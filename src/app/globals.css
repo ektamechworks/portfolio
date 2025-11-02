@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
+
+/* ─────────── Root Theme ─────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light Theme */
+  --bg-light: #f8fafc; /* blueprint white */
+  --text-light: #1e293b; /* slate gray */
+  --primary: #2b6cb0; /* mechanical blue */
+  --primary-hover: #1e4e8c;
+  --accent: #f5b841; /* gold accent */
+  --card-bg: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.08);
+
+  /* Dark Theme */
+  --bg-dark: #0f172a; /* graphite */
+  --text-dark: #f1f5f9; /* soft white */
+  --card-dark: #1e293b;
+
+  --radius: 1.25rem;
+  --transition: all 0.3s ease-in-out;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─────────── Font & Body ─────────── */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply min-h-screen font-[Inter] antialiased transition-colors duration-300;
+  background-color: var(--bg-light);
+  color: var(--text-light);
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+}
+
+.dark body {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* ─────────── Containers & Sections ─────────── */
+.container {
+  @apply max-w-6xl mx-auto px-6 md:px-10;
+}
+
+section {
+  @apply py-12 md:py-20;
+}
+
+/* ─────────── Headings ─────────── */
+h1,
+h2,
+h3,
+h4 {
+  @apply font-semibold tracking-tight;
+}
+
+h1 {
+  @apply text-4xl md:text-5xl mb-3;
+}
+h2 {
+  @apply text-2xl md:text-3xl mb-2;
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: var(--accent);
+  margin-top: 6px;
+  border-radius: 2px;
+}
+
+/* ─────────── Links ─────────── */
+a {
+  @apply transition-colors duration-300 underline-offset-4;
+  color: var(--primary);
+}
+a:hover {
+  color: var(--primary-hover);
+}
+
+/* ─────────── Buttons ─────────── */
+.btn {
+  @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-all duration-300;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-outline {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+.btn-outline:hover {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+/* ─────────── Cards ─────────── */
+.card {
+  @apply p-6 rounded-2xl shadow-sm backdrop-blur-sm;
+  background-color: var(--card-bg);
+  box-shadow: 0 3px 12px var(--shadow);
+  transition: var(--transition);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px var(--shadow);
+}
+.dark .card {
+  background-color: var(--card-dark);
+}
+
+/* ─────────── Footer ─────────── */
+footer {
+  @apply text-center text-sm py-8 opacity-70;
+}
+
+/* ─────────── Scrollbar ─────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-hover);
+}
+
+/* ─────────── Subtle Background Pattern ─────────── */
+body {
+  background-image: radial-gradient(circle at 1px 1px, rgba(43, 108, 176, 0.04) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* ─────────── Animation ─────────── */
+.fade-in {
+  animation: fadeIn 0.8s ease-in-out both;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─────────── Selection Highlight ─────────── */
+::selection {
+  background-color: var(--primary);
+  color: #fff;
 }
