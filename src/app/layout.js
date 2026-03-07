@@ -4,11 +4,11 @@ import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 
 export const metadata = {
-  metadataBase: new URL("https://ektakumari.vercel.app"),
+  metadataBase: new URL("https://ektamechworks.vercel.app"),
   title: "Ekta Kumari | Mechanical Engineer Portfolio",
   description: "Portfolio of Ekta Kumari — Mechanical Engineer specializing in CAD, FEA, Product Design, and structural simulations.",
   keywords: ["Ekta Kumari", "Mechanical Engineer", "CAD", "FEA", "Product Design", "SolidWorks", "ANSYS", "DRDO Trainee", "Portfolio", "India"],
-  authors: [{ name: "Ekta Kumari", url: "https://ektakumari.vercel.app" }],
+  authors: [{ name: "Ekta Kumari", url: "https://ektamechworks.vercel.app" }],
   alternates: {
     canonical: "/",
     languages: {
@@ -18,7 +18,7 @@ export const metadata = {
   openGraph: {
     title: "Ekta Kumari | Mechanical Engineer Portfolio",
     description: "Portfolio of Ekta Kumari — Mechanical Engineer | CAD | FEA | Product Design",
-    url: "https://ektakumari.vercel.app",
+    url: "https://ektamechworks.vercel.app",
     siteName: "Ekta Kumari Portfolio",
     images: [
       {
