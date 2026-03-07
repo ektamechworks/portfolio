@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Image from "next/image";
 
 export default function Hero() {
   return (
@@ -28,7 +29,7 @@ export default function Hero() {
 
           <div className="pt-4 flex gap-4">
             <a
-              href="/projects"
+              href="#projects"
               className="btn btn-outline px-5 py-2.5 text-sm font-medium"
             >
               View Projects
@@ -46,10 +47,15 @@ export default function Hero() {
         <div className="flex justify-center md:justify-end fade-in">
           <div className="relative">
             <div className="absolute inset-0 rounded-2xl bg-indigo-300 blur-3xl opacity-30"></div>
-            <div className="relative w-52 h-52 md:w-64 md:h-64 rounded-2xl bg-gradient-to-tr from-indigo-100 to-indigo-400 dark:from-indigo-700 dark:to-indigo-900 flex items-center justify-center shadow-xl border border-white/10">
-              <span className="uppercase text-4xl font-semibold tracking-wide text-gray-800 dark:text-white">
-                EK
-              </span>
+            <div className="relative w-52 h-52 md:w-64 md:h-64 rounded-2xl flex items-center justify-center shadow-xl border border-white/20 dark:border-white/10 overflow-hidden transform transition-transform duration-500 hover:scale-[1.03]">
+              <Image
+                src="/profile.png"
+                alt="Ekta Kumari Profile"
+                fill
+                priority
+                sizes="(max-width: 768px) 13rem, 16rem"
+                className="object-cover"
+              />
             </div>
           </div>
         </div>

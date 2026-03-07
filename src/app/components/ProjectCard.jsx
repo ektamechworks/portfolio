@@ -32,17 +32,17 @@ export default function Projects() {
       className="max-w-7xl mx-auto px-6 py-16 text-gray-800 dark:text-gray-100"
     >
       {/* --- Section Heading --- */}
-      <h2 className="text-3xl sm:text-4xl font-bold text-left mb-12 text-gray-900">
+      <h2 className="text-3xl sm:text-4xl font-bold text-left mb-12 text-gray-900 dark:text-white">
         Projects
       </h2>
 
       <div className="grid md:grid-cols-3 gap-8">
         {projects.map((project, index) => (
-          <div
+          <article
             key={index}
-            className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-100 dark:border-gray-700"
+            className="flex flex-col bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100 dark:border-gray-700"
           >
-            <h3 className="text-xl font-semibold mb-2 text-indigo-600">
+            <h3 className="text-xl font-semibold mb-2 text-indigo-600 dark:text-indigo-400">
               {project.title}
             </h3>
             <p className="text-sm leading-relaxed mb-4 text-gray-700 dark:text-gray-300">
@@ -60,14 +60,18 @@ export default function Projects() {
               ))}
             </div>
 
-            <a
-              href={project.link}
-              target="_blank"
-              className="inline-block text-sm font-medium text-indigo-600 hover:underline"
-            >
-              View Details →
-            </a>
-          </div>
+            <div className="mt-auto pt-4">
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition-colors group"
+              >
+                View Details
+                <span className="ml-1 transform group-hover:translate-x-1 transition-transform">→</span>
+              </a>
+            </div>
+          </article>
         ))}
       </div>
     </section>

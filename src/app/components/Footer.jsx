@@ -7,11 +7,12 @@ export default function Footer() {
     <footer className="border-t border-gray-200 dark:border-gray-800 mt-20 py-10 fade-in">
       <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-gray-700 dark:text-gray-700">
         {/* --- Left: Name & Tagline --- */}
-        <div className="text-center md:text-left">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-700">
-          </h3>
-          <p className="text-sm opacity-80">
-            Ekta Kumari | Mechanical Engineer | CAD • FEA • Product Design
+        <div className="text-center md:text-left flex flex-col">
+          <p className="text-sm font-medium text-gray-900 dark:text-gray-300">
+            Ekta Kumari
+          </p>
+          <p className="text-sm opacity-80 mt-1 dark:text-gray-400">
+            Mechanical Engineer | CAD • FEA • Product Design
           </p>
         </div>
 
@@ -21,7 +22,7 @@ export default function Footer() {
             href="https://github.com/ektamechworks"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200"
+            className="text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 hover:scale-110"
             aria-label="GitHub"
           >
             <Github size={20} />
@@ -30,14 +31,14 @@ export default function Footer() {
             href="https://linkedin.com/in/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200"
+            className="text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 hover:scale-110"
             aria-label="LinkedIn"
           >
             <Linkedin size={20} />
           </a>
           <a
             href="mailto:selfektakumari@gmail.com"
-            className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors duration-200"
+            className="text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-300 hover:scale-110"
             aria-label="Email"
           >
             <Mail size={20} />

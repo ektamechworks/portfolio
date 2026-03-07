@@ -1,9 +1,29 @@
 "use client";
-import React, { useState } from "react";
-import { Menu, X } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Menu, X, Moon, Sun } from "lucide-react";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    // Check initial system/localStorage immediately upon mount
+    if (document.documentElement.classList.contains("dark")) {
+      setIsDarkMode(true);
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    if (isDarkMode) {
+      document.documentElement.classList.remove("dark");
+      localStorage.theme = "light";
+      setIsDarkMode(false);
+    } else {
+      document.documentElement.classList.add("dark");
+      localStorage.theme = "dark";
+      setIsDarkMode(true);
+    }
+  };
 
   const navItems = [
     { label: "Home", href: "#hero" },
@@ -43,6 +63,17 @@ export default function Navbar() {
               Hire Me
             </a>
           </li>
+
+          {/* --- Theme Toggle Desktop --- */}
+          <li>
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+              aria-label="Toggle Dark Mode"
+            >
+              {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+          </li>
         </ul>
 
         {/* --- Mobile Menu Button --- */}
@@ -76,6 +107,19 @@ export default function Navbar() {
               >
                 Hire Me
               </a>
+            </li>
+
+            {/* --- Theme Toggle Mobile --- */}
+            <li>
+              <button
+                onClick={() => {
+                  toggleTheme();
+                  setMenuOpen(false);
+                }}
+                className="flex items-center gap-2 px-4 py-2 mt-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 transition-colors"
+              >
+                {isDarkMode ? <><Sun size={18} /> Light Mode</> : <><Moon size={18} /> Dark Mode</>}
+              </button>
             </li>
           </ul>
         </div>

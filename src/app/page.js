@@ -2,25 +2,21 @@ import About from "./components/About";
 import Skills from "./components/Skills";
 import Hero from "./components/Hero";
 import Projects from "./components/ProjectCard";
+import ContactForm from "./components/ContactForm";
 import React from "react";
 
 
 export default function Home() {
   return (
-    <>
+    <main className="flex flex-col min-h-screen">
       <Hero />
       <About />
       <Skills />
       <Projects />
+      <ContactForm />
 
 
-{/* Additional sections like Projects and Contact can be added here in the future
-      1️⃣ Hero (Home)
-2️⃣ About Me
-3️⃣ Skills / Tools
-4️⃣ Projects
-5️⃣ Experience / Internship
-6️⃣ Contact / Footer*/}
-    </>
+      {/* Additional sections like Projects and Contact can be added here in the future */}
+    </main>
   );
 }
