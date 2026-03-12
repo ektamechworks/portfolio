@@ -65,6 +65,8 @@ export default function Projects() {
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`View details for ${project.title}`}
+                title={`View details for ${project.title}`}
                 className="inline-flex items-center text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition-colors group"
               >
                 View Details

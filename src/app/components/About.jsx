@@ -35,6 +35,8 @@ export default function About() {
             href="/resumeekta.pdf"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Download Resume of Ekta Kumari"
+            title="Download Resume of Ekta Kumari"
             className="inline-flex items-center px-5 py-2.5 text-sm font-medium rounded-md border text-indigo-600 border-indigo-600 hover:bg-indigo-600 hover:text-white dark:text-indigo-400 dark:border-indigo-400 dark:hover:bg-indigo-600 dark:hover:text-white transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5"
           >
             Download Resume

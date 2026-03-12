@@ -9,6 +9,13 @@ export const metadata = {
   description: "Portfolio of Ekta Kumari — Mechanical Engineer specializing in CAD, FEA, Product Design, and structural simulations.",
   keywords: ["Ekta Kumari", "Mechanical Engineer", "CAD", "FEA", "Product Design", "SolidWorks", "ANSYS", "DRDO Trainee", "Portfolio", "India"],
   authors: [{ name: "Ekta Kumari", url: "https://ektamechworks.vercel.app" }],
+  creator: "Ekta Kumari",
+  publisher: "Ekta Kumari",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   alternates: {
     canonical: "/",
     languages: {
@@ -25,11 +32,11 @@ export const metadata = {
         url: "/profile.png",
         width: 800,
         height: 600,
-        alt: "Ekta Kumari Profile",
+        alt: "Ekta Kumari - Mechanical Engineer",
       },
     ],
     locale: "en_US",
-    type: "website",
+    type: "profile",
   },
   twitter: {
     card: "summary_large_image",
@@ -48,6 +55,23 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
+  verification: {
+    google: "2VHInjx4KZBSYafaT2too0S5LwDVwXB6iZT06t7zh5M",
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ekta Kumari",
+  "jobTitle": "Mechanical Engineer",
+  "description": "Mechanical Engineer specializing in CAD, FEA, Product Design, and structural simulations.",
+  "url": "https://ektamechworks.vercel.app",
+  "image": "https://ektamechworks.vercel.app/profile.png",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "ADE, DRDO"
+  }
 };
 
 export default function RootLayout({ children }) {
@@ -66,6 +90,10 @@ export default function RootLayout({ children }) {
               } catch (_) {}
             `,
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">

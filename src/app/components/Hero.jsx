@@ -30,12 +30,16 @@ export default function Hero() {
           <div className="pt-4 flex gap-4">
             <a
               href="#projects"
+              aria-label="View Projects"
+              title="View Projects"
               className="btn btn-outline px-5 py-2.5 text-sm font-medium"
             >
               View Projects
             </a>
             <a
               href="mailto:selfektakumari@gmail.com"
+              aria-label="Contact Ekta Kumari via Email"
+              title="Contact Ekta Kumari via Email"
               className="btn btn-primary px-5 py-2.5 text-sm font-medium"
             >
               Contact
